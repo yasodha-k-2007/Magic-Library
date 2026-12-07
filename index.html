@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Library</title>
+  <link rel="stylesheet" href="./style.css?v=2" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span><span>MAGIC <b>LIBRARY</b></span></div>
+      <div class="chapter">THE FIVE SECRET CHAMBERS</div>
+    </header>
+
+    <section id="homeScreen" class="screen home-screen">
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon">☾</div>
+        <div class="shelf shelf-one">📕　📘　📗　📙　📕</div>
+        <div class="shelf shelf-two">📘　📙　📕　📗　📘</div>
+        <div class="glow-book">📖</div>
+        <div class="spark spark-one">✧</div><div class="spark spark-two">✦</div><div class="spark spark-three">✧</div>
+      </div>
+      <p class="eyebrow">A PUZZLE ADVENTURE</p>
+      <h1>Unlock the <em>Hidden</em><br />Passages</h1>
+      <p class="intro">An ancient library is waiting. Arrange enchanted books, solve magical clues, and discover what lies behind its secret doors.</p>
+      <div class="home-actions">
+        <button id="startButton" class="primary-button">Start Adventure <span>→</span></button>
+        <button id="levelsButton" class="secondary-button">View 5 Levels</button>
+      </div>
+      <p class="small-note">Five chambers. One legendary secret.</p>
+    </section>
+
+    <section id="levelsScreen" class="screen hidden">
+      <button class="back-button" data-back>← Back</button>
+      <p class="eyebrow">YOUR JOURNEY</p>
+      <h2>Choose a Chamber</h2>
+      <p class="section-intro">Complete each chamber to unlock the next one.</p>
+      <div id="levelList" class="level-list"></div>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-heading">
+        <button class="back-button" data-back>← Levels</button>
+        <div class="level-label" id="levelLabel">CHAMBER 01</div>
+      </div>
+      <div class="game-stats">
+        <div><span class="stat-label">MOVES</span><strong id="moves">0</strong></div>
+        <div><span class="stat-label">TIME</span><strong id="timer">00:00</strong></div>
+        <div><span class="stat-label">SCORE</span><strong id="score">100</strong></div>
+      </div>
+      <div class="puzzle-card">
+        <div class="door-icon">🗝️</div>
+        <p class="eyebrow">THE LIBRARIAN'S CLUE</p>
+        <h2>Put the stars in order</h2>
+        <p class="clue-text">“First comes the <b>Moon</b>, then the <b>Star</b>, and finally the <b>Sun</b>.”</p>
+        <p class="instruction">Tap two books to swap their places.</p>
+        <div id="bookSlots" class="book-slots" aria-label="Book arrangement"></div>
+        <div id="feedback" class="feedback" aria-live="polite">Choose two books to arrange the shelf.</div>
+        <button id="checkButton" class="primary-button check-button">Check Arrangement</button>
+      </div>
+      <button id="restartButton" class="text-button">↻ Restart this chamber</button>
+    </section>
+
+    <section id="riddleScreen" class="screen hidden">
+      <div class="game-heading">
+        <button class="back-button" data-back>← Levels</button>
+        <div class="level-label">CHAMBER 02</div>
+      </div>
+      <div class="game-stats">
+        <div><span class="stat-label">RIDDLE</span><strong id="riddleProgress">1 / 3</strong></div>
+        <div><span class="stat-label">TIME</span><strong id="riddleTimer">00:00</strong></div>
+        <div><span class="stat-label">SCORE</span><strong id="riddleScore">150</strong></div>
+      </div>
+      <div class="puzzle-card">
+        <div class="door-icon">🧩</div>
+        <p class="eyebrow">THE ENCHANTED RIDDLE BOOK</p>
+        <h2 id="riddleTitle">The Silent Witness</h2>
+        <p id="riddleQuestion" class="clue-text">I have a face and two hands, but no arms or legs. What am I?</p>
+        <div id="riddleAnswers" class="riddle-answers"></div>
+        <button id="hintButton" class="secondary-button hint-button">Reveal a hint</button>
+        <p id="hintText" class="hint-text" aria-live="polite"></p>
+        <p id="riddleFeedback" class="feedback" aria-live="polite">Choose the answer you think is correct.</p>
+        <button id="submitRiddleButton" class="primary-button check-button">Submit Answer</button>
+      </div>
+      <button id="restartRiddleButton" class="text-button">↻ Restart Chamber 2</button>
+    </section>
+
+    <section id="symbolScreen" class="screen hidden">
+      <div class="game-heading"><button class="back-button" data-back>← Levels</button><div class="level-label">CHAMBER 03</div></div>
+      <div class="game-stats">
+        <div><span class="stat-label">SYMBOL</span><strong id="symbolProgress">1 / 3</strong></div>
+        <div><span class="stat-label">TIME</span><strong id="symbolTimer">00:00</strong></div>
+        <div><span class="stat-label">SCORE</span><strong id="symbolScore">180</strong></div>
+      </div>
+      <div class="puzzle-card">
+        <div class="door-icon">🔮</div><p class="eyebrow">THE LOST SYMBOL TABLETS</p>
+        <h2 id="symbolTitle">The Keeper's Mark</h2>
+        <p id="symbolQuestion" class="clue-text">Choose the symbol that represents wisdom.</p>
+        <div id="symbolChoices" class="symbol-choices"></div>
+        <button id="symbolHintButton" class="secondary-button hint-button">Reveal a hint</button>
+        <p id="symbolHint" class="hint-text" aria-live="polite"></p>
+        <p id="symbolFeedback" class="feedback" aria-live="polite">Study the clue and choose a symbol.</p>
+        <button id="submitSymbolButton" class="primary-button check-button">Seal the Symbol</button>
+      </div>
+      <button id="restartSymbolButton" class="text-button">↻ Restart Chamber 3</button>
+    </section>
+
+
+    <section id="curseScreen" class="screen hidden">
+      <div class="game-heading"><button class="back-button" data-back>← Levels</button><div class="level-label">CHAMBER 04</div></div>
+      <div class="game-stats"><div><span class="stat-label">TRIAL</span><strong id="curseProgress">1 / 3</strong></div><div><span class="stat-label">TIME</span><strong id="curseTimer">00:00</strong></div><div><span class="stat-label">SCORE</span><strong id="curseScore">200</strong></div></div>
+      <div class="puzzle-card"><div class="door-icon">🕯️</div><p class="eyebrow">THE CURSED LIBRARY</p><h2 id="curseTitle">The Whispering Doors</h2><p id="curseQuestion" class="clue-text">Choose the safe door.</p><div id="curseChoices" class="curse-choices"></div><button id="curseHintButton" class="secondary-button hint-button">Reveal a hint</button><p id="curseHint" class="hint-text" aria-live="polite"></p><p id="curseFeedback" class="feedback" aria-live="polite">Read the warning and choose carefully.</p><button id="submitCurseButton" class="primary-button check-button">Open the Door</button></div>
+      <button id="restartCurseButton" class="text-button">↻ Restart Chamber 4</button>
+    </section>
+
+    <section id="finalScreen" class="screen hidden">
+      <div class="game-heading"><button class="back-button" data-back>← Levels</button><div class="level-label">CHAMBER 05</div></div>
+      <div class="game-stats"><div><span class="stat-label">TRIAL</span><strong id="finalProgress">1 / 4</strong></div><div><span class="stat-label">TIME</span><strong id="finalTimer">00:00</strong></div><div><span class="stat-label">SCORE</span><strong id="finalPuzzleScore">250</strong></div></div>
+      <div class="puzzle-card"><div class="door-icon">🏆</div><p class="eyebrow">THE FINAL PASSAGE</p><h2 id="finalPuzzleTitle">The Librarian’s Last Test</h2><p id="finalPuzzleQuestion" class="clue-text">The final secret awaits.</p><div id="finalPuzzleChoices" class="curse-choices"></div><button id="finalHintButton" class="secondary-button hint-button">Reveal a hint</button><p id="finalHint" class="hint-text" aria-live="polite"></p><p id="finalFeedback" class="feedback" aria-live="polite">Choose wisely, explorer.</p><button id="submitFinalButton" class="primary-button check-button">Submit Answer</button></div>
+      <button id="restartFinalButton" class="text-button">↻ Restart Chamber 5</button>
+    </section>
+
+    <section id="winScreen" class="screen win-screen hidden">
+      <div class="win-symbol">✧</div>
+      <p class="eyebrow">PASSAGE UNLOCKED</p>
+      <h2>Well done, <em>Explorer!</em></h2>
+      <p class="intro">The enchanted books glow, and a hidden passage opens before you.</p>
+      <div class="win-score">YOUR SCORE <strong id="finalScore">100</strong></div>
+      <button id="nextButton" class="primary-button">Continue <span>→</span></button>
+      <button id="winLevelsButton" class="secondary-button">Back to Levels</button>
+    </section>
+
+    <footer>✦ &nbsp; MAGIC LIBRARY &nbsp; ✦</footer>
+  </main>
+  <script src="./script.js?v=2"></script>
+</body>
+</html>
