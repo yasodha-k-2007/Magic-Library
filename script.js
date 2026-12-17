@@ -346,3 +346,4 @@ $('finalHintButton').addEventListener('click',revealFinalHint);$('submitFinalBut
 // Level progression and completion tracking
 // Player score calculation and display management
 // Game timer and countdown management
+// Five-level game structure and navigation management
