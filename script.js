@@ -344,3 +344,4 @@ $('finalHintButton').addEventListener('click',revealFinalHint);$('submitFinalBut
 // Magic Library - Game Logic and Level Management
 // Game controls and player interaction management
 // Level progression and completion tracking
+// Player score calculation and display management
